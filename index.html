@@ -359,19 +359,42 @@ function progressHTML(){
  // stats
  h+='<section><div class="grid">';
  h+='<div class="stat"><span class="num">'+st.avoided+'</span><span class="lbl">cigarettes not smoked (vs. '+S.perDay+' a day)</span></div>';
- h+='<div class="stat"><span class="num">'+money(st.saved)+'</span><span class="lbl">not spent</span></div>';
  h+='<div class="stat"><span class="num">'+st.beaten+'</span><span class="lbl">cravings you rode out</span></div>';
+ h+='</div><div class="grid" style="margin-top:10px">';
  h+='<div class="stat"><span class="num">'+(st.drop===null?"–":st.drop.toFixed(1))+'</span><span class="lbl">'+(st.drop===null?"rate your cravings to see how fast they fade":"points your cravings drop on average (out of 10)")+'</span></div>';
- h+='</div>';
- if(S.goal.name&&S.goal.amt>0){var pct=Math.min(100,st.saved/S.goal.amt*100);h+='<h3 style="margin-top:16px">Saving for: '+esc(S.goal.name)+'</h3><div class="bar"><i style="width:'+pct+'%"></i></div><div class="lbl">'+money(st.saved)+' of '+money(S.goal.amt)+(pct>=100?' · You did it. Go get it.':'')+'</div>'}
- else h+='<p class="lbl small" style="margin:12px 0 0">Add a savings goal in Plan to see what your money is going toward.</p>';
- h+='</section>';
+ h+='<div class="stat"><span class="num">'+st.sf+'</span><span class="lbl">smoke-free days</span></div>';
+ h+='</div></section>';
+ h+=moneyHTML(st);
  // triggers
  if(st.top.length){h+='<section><h2>What sets you off</h2><ul class="list">';st.top.forEach(function(t){var pl=S.plans[t[0]];h+='<li><div class="grow"><b>'+esc(trigLabel(t[0]))+'</b>'+(pl?'<div class="lbl small">'+esc(pl)+'</div>':'')+'</div><span class="tag">'+t[1]+'</span></li>'});h+='</ul></section>'}
  // milestones
  var ls=post?Math.max(lastSmoke(),dayStartMs(S.quit)):lastSmoke();
  if(ls){var m=(Date.now()-ls)/60000;h+='<section><h2>Your body since the last one</h2>';MS.forEach(function(x){h+='<div class="ms'+(m>=x[0]?' done':'')+'"><span class="dot"></span><div>'+esc(x[1])+'<div class="lbl small">'+msLabel(x[0])+'</div></div></div>'});h+='<p class="lbl small" style="margin:6px 0 0">Source: World Health Organization.</p></section>'}
  h+='<div class="row"><button data-act="share">Share my progress</button></div>';
+ return h;
+}
+function moneyHTML(st){
+ var T=today(),c=st.counts,pr=S.price;
+ function spent(from,to){var n=0;for(var k=from;dnum(k)<=dnum(to);k=addDays(k,1)){if(dnum(k)<dnum(S.since))continue;n+=c[k]||0}return n*pr}
+ var m0=T.slice(0,8)+"01",days=dnum(T)-dnum(S.since);
+ var sToday=spent(T,T),sWeek=spent(addDays(T,-6),T),sMonth=spent(m0,T),sAll=spent(S.since,T);
+ var spentDone=sAll-sToday,oldDone=days*S.perDay*pr;
+ var h='<section><h2>Money</h2><div class="grid">';
+ h+='<div class="stat"><span class="num">'+money(sToday)+'</span><span class="lbl">spent today</span></div>';
+ h+='<div class="stat"><span class="num">'+money(sWeek)+'</span><span class="lbl">spent in the last 7 days</span></div>';
+ h+='<div class="stat"><span class="num">'+money(sMonth)+'</span><span class="lbl">spent in '+fmtDate(T,{month:"long"})+'</span></div>';
+ h+='<div class="stat"><span class="num">'+money(sAll)+'</span><span class="lbl">spent since you started ('+fmtDate(S.since,{day:"numeric",month:"short"})+')</span></div>';
+ h+='</div>';
+ h+='<div class="note" style="margin:12px 0 0"><b>Not spent so far</b><span class="num" style="font-size:28px;font-weight:700;color:var(--ok)">'+money(st.saved)+'</span>';
+ if(days>0)h+='<div class="bar"><i style="background:var(--ok);width:'+Math.min(100,oldDone?st.saved/oldDone*100:0)+'%"></i></div><div class="lbl small">Over '+plural(days,"full day")+' your old habit would have cost '+money(oldDone)+'. You spent '+money(spentDone)+'.</div>';
+ else h+='<div class="lbl small">Counts up from tomorrow, once your first full day is done.</div>';
+ h+='</div>';
+ var t=target(T);
+ if(!quitStarted(T)&&t!==null&&t<S.perDay)h+='<p class="lbl small" style="margin:10px 0 0">At today’s target of '+t+' a day you’d spend about '+money(t*pr*30)+' a month, instead of '+money(S.perDay*pr*30)+'.</p>';
+ else if(quitStarted(T))h+='<p class="lbl small" style="margin:10px 0 0">Smoke-free, you keep about '+money(S.perDay*pr*30)+' a month and '+money(S.perDay*pr*365)+' a year.</p>';
+ if(S.goal.name&&S.goal.amt>0){var pct=Math.min(100,st.saved/S.goal.amt*100);h+='<h3 style="margin-top:16px">Saving for: '+esc(S.goal.name)+'</h3><div class="bar"><i style="width:'+pct+'%"></i></div><div class="lbl">'+money(st.saved)+' of '+money(S.goal.amt)+(pct>=100?' · You did it. Go get it.':'')+'</div>'}
+ else h+='<p class="lbl small" style="margin:12px 0 0">Add a savings goal in Plan to see what your money is going toward.</p>';
+ h+='<p class="lbl small" style="margin:8px 0 0">Based on '+money(pr)+' a cigarette. Change it in Plan.</p></section>';
  return h;
 }
 function patternsHTML(){
