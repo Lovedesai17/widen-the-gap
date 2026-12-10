@@ -155,7 +155,7 @@ input,textarea,select{background:var(--surf)}
 <div class="ov" id="ob" role="dialog" aria-modal="true" aria-label="Set up"><div class="in" id="obin"></div></div>
 <div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status"><span id="toastt"></span><button id="toastb" data-act="undo">Undo</button></div>
-<input type="file" id="importf" accept="application/json,.json" class="hide">
+<input type="file" id="importf" class="hide">
 
 <script>
 (function(){
@@ -451,7 +451,7 @@ function planHTML(){
  // appearance
  h+='<section><h2>Appearance</h2><div class="chips">'+[["dark","Dark"],["light","Light"],["auto","Match my phone"]].map(function(o){return '<button class="chip'+((S.theme||"dark")===o[0]?' on':'')+'" data-act="theme" data-v="'+o[0]+'">'+o[1]+'</button>'}).join("")+'</div></section>';
  // data
- h+='<section><h2>Your data</h2><p class="lbl small">Everything stays on this phone. Back it up before you switch phones or clear your browser.</p><div class="row"><button class="mini" data-act="export">Back up (download)</button><button class="mini" data-act="import">Restore from backup</button></div><label for="f-ds">Day resets at</label><input id="f-ds" type="time" data-bind="dayStart" value="'+hhmm(S.dayStart)+'"><div class="row" style="margin-top:12px"><button class="s danger" data-act="erase" id="erase">Erase all data</button></div></section>';
+ h+='<section><h2>Your data</h2><p class="lbl small">Everything stays on this phone. Removing the app from your home screen or clearing browser data deletes it, so back up first.</p><p class="small" style="margin:0 0 10px">Last backup: <b>'+(S.lastBackup?fmtDate(dayKey(S.lastBackup))+', '+fmtClock(new Date(S.lastBackup).getHours()*60+new Date(S.lastBackup).getMinutes()):'never')+'</b></p><div class="row"><button class="mini p" data-act="export">Back up</button><button class="mini" data-act="copybk">Copy backup</button></div><div class="row" style="margin-top:8px"><button class="mini" data-act="import">Restore from file</button><button class="mini" data-act="pastebk">Restore from copied text</button></div><label for="f-ds">Day resets at</label><input id="f-ds" type="time" data-bind="dayStart" value="'+hhmm(S.dayStart)+'"><div class="row" style="margin-top:12px"><button class="s danger" data-act="erase" id="erase">Erase all data</button></div></section>';
  h+='<p class="lbl small center">Widen the Gap is a self-help tool, not medical advice.</p>';
  return h;
 }
@@ -681,6 +681,14 @@ function openMorning(i){
  $("#dayin").innerHTML=h;var o=$("#day");o.classList.remove("night");o.classList.add("on","morning");o.scrollTop=0;document.body.style.overflow="hidden";
 }
 
+/* ---------- backup ---------- */
+function backupText(){return JSON.stringify(S)}
+function markBackup(){S.lastBackup=Date.now();save();if(tab==="plan")render()}
+function restoreText(txt){
+ try{var i=txt.indexOf("{"),d=JSON.parse(txt.slice(i));if(!d||d.v!==2||!Array.isArray(d.logs))return false;S=Object.assign(fresh(),d);save();applyTheme();tab="home";render();toast("Backup restored. "+plural(d.logs.length,"cigarette")+" back in your history.");return true}catch(e){return false}
+}
+function showBackupText(txt){openSheet('<h2>Your backup</h2><p class="lbl">Select all of this text, copy it, and paste it into Notes or a chat to yourself.</p><textarea rows="8" readonly onfocus="this.select()">'+esc(txt)+'</textarea><div class="row" style="margin-top:12px"><button class="p" data-act="sheetclose">Done</button></div>');markBackup()}
+
 /* ---------- toast ---------- */
 var toastT=null,undoFn=null;
 function toast(msg,undo){$("#toastt").textContent=msg;undoFn=undo||null;$("#toastb").classList.toggle("hide",!undo);$("#toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){$("#toast").classList.remove("on");undoFn=null},undo?6000:2500)}
@@ -706,7 +714,23 @@ var A={
   if(navigator.share)navigator.share({text:txt}).catch(function(){});
   else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast("Copied. Paste it to a friend.")});
  },
- export:function(){var b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="widen-the-gap-backup-"+today()+".json";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast("Backup downloaded.")},
+ export:function(){
+  var txt=backupText(),name="widen-the-gap-backup-"+today()+".json",file=null;
+  try{file=new File([txt],name,{type:"application/json"})}catch(e){}
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+   navigator.share({files:[file],title:"Widen the Gap backup"}).then(function(){markBackup();toast("Backup shared. Keep that file safe.")}).catch(function(e){if(e&&e.name!=="AbortError")A.copybk()});
+   return;
+  }
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);
+  markBackup();toast("Saved to your Downloads folder. If you can’t find it, use “Copy backup” instead.");
+ },
+ copybk:function(){
+  var txt=backupText();
+  function ok(){markBackup();toast("Backup copied. Paste it into Notes or a WhatsApp chat to yourself.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,function(){showBackupText(txt)});else showBackupText(txt);
+ },
+ pastebk:function(){openSheet('<h2>Restore from copied backup</h2><p class="lbl">Paste the backup text you saved (it starts with <b>{</b>).</p><textarea id="bktxt" rows="6" placeholder="Paste here"></textarea><p class="warn small hide" id="bkerr" style="margin-top:8px"></p><div class="row" style="margin-top:12px"><button class="p xl" data-act="pastego">Restore</button></div><div class="row" style="margin-top:8px"><button class="s" data-act="sheetclose">Cancel</button></div>')},
+ pastego:function(){var v=$("#bktxt").value.trim();if(!restoreText(v)){var e=$("#bkerr");e.textContent="That doesn’t look like a Widen the Gap backup. Make sure you pasted all of it.";e.classList.remove("hide");return}closeSheet()},
  import:function(){$("#importf").click()},
  erase:function(b){if(eraseT){clearTimeout(eraseT);eraseT=null;localStorage.removeItem(KEY);localStorage.removeItem(OLD);S=fresh();save();tab="home";render();return}b.textContent="Tap again to erase everything";eraseT=setTimeout(function(){eraseT=null;var e=$("#erase");if(e)e.textContent="Erase all data"},4000)},
  undo:function(){if(undoFn){undoFn();undoFn=null}$("#toast").classList.remove("on")},
@@ -752,7 +776,7 @@ document.addEventListener("change",function(e){
  }else if(t.dataset.plan){S.plans[t.dataset.plan]=t.value.trim();save()}
 
  else if(t.id==="importf"&&t.files[0]){
-  var rd=new FileReader();rd.onload=function(){try{var d=JSON.parse(rd.result);if(!d||d.v!==2||!Array.isArray(d.logs))throw 0;S=Object.assign(fresh(),d);save();tab="home";render();toast("Backup restored.")}catch(x){toast("That file isn’t a Widen the Gap backup.")}t.value=""};rd.readAsText(t.files[0]);
+  var rd=new FileReader();rd.onload=function(){if(!restoreText(String(rd.result)))toast("That file isn\u2019t a Widen the Gap backup.");t.value=""};rd.readAsText(t.files[0]);
  }
 });
 document.addEventListener("input",function(e){
