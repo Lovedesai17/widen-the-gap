@@ -1,6 +1,6 @@
 // Widen the Gap service worker: offline app shell + cached fonts.
 // Bump VERSION whenever index.html changes so phones pick up the update.
-const VERSION = "wtg-v2.3.0";
+const VERSION = "wtg-v2.4.0";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {

@@ -3,43 +3,44 @@
 <head>
 <meta charset="utf-8">
 <title>Widen the Gap</title>
-<meta name="description" content="A quit-smoking companion. Smoke by the clock, widen the gap, reach your quit day. Craving help, if-then plans, money saved. Your data stays on your phone.">
+<meta name="description" content="A quit-smoking companion. Log each one, widen the gap, reach your quit day. Craving help, if-then plans, money saved. Your data stays on your phone.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#17707F" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1A22" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1A0C12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Widen the Gap">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Public+Sans:wght@400;600&display=swap">
 <style>
-:root{--bg:#F1F5F7;--surf:#fff;--ink:#112536;--mute:#556977;--line:#D5DFE5;--acc:#17707F;--accink:#fff;--warn:#9A6212;--warnbg:#FBF1E1;--ok:#2F7D55;--okbg:#E3F2EA;--soft:#DDEBEE;--shadow:0 8px 30px rgba(17,37,54,.12)}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0E1A22;--surf:#15252F;--ink:#E6EEF2;--mute:#9AAEBB;--line:#243845;--acc:#4FB5C7;--accink:#07222A;--warn:#E3B04B;--warnbg:#2E2714;--ok:#6BCB98;--okbg:#153226;--soft:#1B3340;--shadow:0 8px 30px rgba(0,0,0,.4)}}
+:root{color-scheme:dark;--bg:#1A0C12;--surf:#24121A;--glass:rgba(255,226,210,.055);--ink:#FFE2D2;--mute:#C99A8B;--line:rgba(255,226,210,.13);--acc:#F15A3A;--acc2:#FF9B77;--deep:#6D261F;--accink:#1A0C12;--warn:#F2C14E;--warnbg:rgba(242,193,78,.13);--ok:#7BD8A6;--okbg:rgba(123,216,166,.13);--soft:rgba(255,155,119,.13);--shadow:0 10px 40px rgba(0,0,0,.45);
+ --glowbg:radial-gradient(130% 75% at -25% 78%,rgba(241,90,58,.55) 0%,rgba(109,38,31,.42) 38%,rgba(26,12,18,0) 72%),#1A0C12}
+:root[data-theme="light"]{color-scheme:light;--bg:#FFF4EE;--surf:#FFFFFF;--glass:rgba(255,255,255,.78);--ink:#1A0C12;--mute:#7A4F44;--line:#F0D5C8;--acc:#C93D22;--acc2:#E8734F;--deep:#6D261F;--accink:#FFFFFF;--warn:#8A5A0E;--warnbg:#FBF0DC;--ok:#2F7D55;--okbg:#E3F2EA;--soft:#FFE2D2;--shadow:0 10px 30px rgba(109,38,31,.14);
+ --glowbg:radial-gradient(130% 75% at -25% 78%,rgba(255,155,119,.45) 0%,rgba(255,226,210,.5) 40%,rgba(255,244,238,0) 72%),#FFF4EE}
+html{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--glowbg);pointer-events:none}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
-h1,h2,h3,.num{font-family:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
-h1{font-size:26px;line-height:1.15}
+body{margin:0;background:transparent;color:var(--ink);font:400 16px/1.5 "Helvetica Neue",Helvetica,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.num{font-family:inherit;font-weight:500;margin:0;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.02em}
 h2{font-size:18px;margin-bottom:8px}
 h3{font-size:16px;margin-bottom:6px}
 p{margin:0 0 10px}
 main{max-width:520px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(96px + env(safe-area-inset-bottom,0px))}
 .top{display:flex;justify-content:space-between;align-items:baseline;margin:4px 2px 14px}
 .top .lbl{font-size:13px}
-section,.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+section,.card{background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px}
 .lbl,.mute{color:var(--mute);font-size:14px}
 .small{font-size:13px}
-.big{font-size:56px;font-weight:700;letter-spacing:-1px;line-height:1.05}
+.big{font-size:58px;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+#hero .big{background:linear-gradient(90deg,var(--ink) 0%,var(--acc2) 55%,var(--acc) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bar{height:12px;border-radius:6px;background:var(--soft);margin:12px 0 4px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .9s linear}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .row>*{flex:1 1 120px}
-button{font:600 16px/1.2 "Public Sans",system-ui,sans-serif;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);padding:14px 12px;cursor:pointer;min-height:48px}
+button{font:500 16px/1.2 "Helvetica Neue",Helvetica,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;border-radius:999px;border:1px solid var(--line);background:var(--surf);color:var(--ink);padding:14px 12px;cursor:pointer;min-height:48px}
 button.p{background:var(--acc);color:var(--accink);border-color:var(--acc)}
 button.xl{font-size:19px;padding:20px 12px;width:100%}
 button.s{background:transparent;color:var(--mute);font-weight:400;font-size:14px;border-color:transparent;min-height:40px;padding:8px 10px}
@@ -56,8 +57,8 @@ label{display:block;margin:10px 0 4px;font-size:14px;color:var(--mute)}
 .tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--mute)}
 .tag.over,.tag.slip{background:var(--warnbg);color:var(--warn)}
 .hours{display:flex;align-items:flex-end;gap:2px;height:90px;margin-top:10px}
-.hours b{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}
-.hours b.pk{background:var(--warn);opacity:1}
+.hours b{flex:1;background:var(--acc2);border-radius:3px 3px 0 0;min-height:2px;opacity:.45}
+.hours b.pk{background:var(--acc);opacity:1}
 .hlab{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{background:var(--bg);border-radius:12px;padding:12px}
@@ -93,7 +94,7 @@ nav button{flex:1;border:0;border-radius:0;background:transparent;color:var(--mu
 nav button svg{width:24px;height:24px}
 nav button[aria-current="page"]{color:var(--acc)}
 /* overlays */
-.ov{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));display:none}
+.ov{position:fixed;inset:0;z-index:30;background:var(--glowbg);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));display:none}
 .ov.on{display:block}
 .ov .in{max-width:480px;margin:0 auto}
 .scrim{position:fixed;inset:0;z-index:40;background:rgba(5,15,22,.45);display:none;align-items:flex-end;justify-content:center}
@@ -118,6 +119,14 @@ nav button[aria-current="page"]{color:var(--acc)}
 .obfoot{display:flex;gap:10px;margin-top:22px}
 .obfoot button{flex:1}
 .hide{display:none!important}
+.opt,.daybar,.rate button,nav button,.chips .chip{border-radius:16px}
+.chips .chip{border-radius:999px}
+.rate button{border-radius:12px}
+.stat .num{font-weight:500;letter-spacing:-.02em}
+.stat{background:var(--soft);border-radius:16px}
+.sheet{border-radius:26px 26px 0 0}
+nav{background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+input,textarea,select{background:var(--surf)}
 .daybar{display:flex;align-items:center;gap:12px;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px;width:100%;text-align:left;font-weight:400}
 .daybar svg{flex:0 0 28px;width:28px;height:28px;color:var(--acc)}
 .daybar b{display:block;font-weight:600}
@@ -126,7 +135,6 @@ nav button[aria-current="page"]{color:var(--acc)}
 .sum li:last-child{border-bottom:0}
 .sum li span:last-child{font-weight:600;text-align:right}
 .up{color:var(--warn)}.down{color:var(--ok)}
-#day.night{background:#0B1620;color:#E6EEF2;--surf:#13222C;--line:#22364333;--mute:#9AAEBB;--soft:#1B3340;--acc:#7FC8D6;--accink:#07222A}
 #day.morning .in{padding-top:20px}
 @media (prefers-reduced-motion:reduce){.ring,.ring.out{transition:none}.bar i{transition:none}}
 </style>
@@ -195,7 +203,7 @@ function dur(ms){var m=Math.floor(ms/60000),d=Math.floor(m/1440),h=Math.floor(m%
 function buzz(){try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
 
 /* ---------- state ---------- */
-function fresh(){var t=ymd(new Date(Date.now()-240*60000));return {v:2,setup:false,perDay:12,price:28,cur:guessCur(),dayStart:240,mode:"taper",weeks:3,start:t,quit:addDays(t,21),since:t,logs:[],cravings:[],triggers:[],plans:{},reasons:[],buddy:{name:"",phone:""},goal:{name:"",amt:0},legacy:0,sleeps:[],wakes:[]}}
+function fresh(){var t=ymd(new Date(Date.now()-240*60000));return {v:2,setup:false,perDay:12,price:28,cur:guessCur(),dayStart:240,mode:"taper",weeks:3,start:t,quit:addDays(t,21),since:t,logs:[],cravings:[],triggers:[],plans:{},reasons:[],buddy:{name:"",phone:""},goal:{name:"",amt:0},legacy:0,sleeps:[],wakes:[],theme:"dark"}}
 function load(){
  var d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(d&&d.v===2)return Object.assign(fresh(),d);
@@ -204,6 +212,9 @@ function load(){
  return s;
 }
 var S=load();
+function applyTheme(){var t=S.theme||"dark";if(t==="auto")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#FFF4EE":"#1A0C12"}
+applyTheme();
+try{matchMedia("(prefers-color-scheme: light)").addEventListener("change",function(){if(S.theme==="auto")applyTheme()})}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 /* ---------- time model (day resets at S.dayStart, default 4 am) ---------- */
@@ -409,7 +420,7 @@ function patternsHTML(){
  if(p.first[0]!==null){var f=p.first[0],fd=p.first[1]!==null?Math.round(f-p.first[1]):null;h+='<li><span class="grow">First one of the day<div class="lbl small">'+(fd===null?'Later is better.':fd>=5?'<span class="down">'+fd+' min later</span> than the week before':fd<=-5?'<span class="up">'+(-fd)+' min earlier</span> than the week before':'About the same as the week before')+'</div></span><b>about '+fmtClock(Math.round(f/5)*5+S.dayStart)+'</b></li>'}
  if(p.gap[0]!==null){var g=p.gap[0],gd=p.gap[1]!==null?Math.round(g-p.gap[1]):null;h+='<li><span class="grow">Average gap between cigarettes<div class="lbl small">'+(gd===null?'Longer is better.':gd>=5?'<span class="down">'+gd+' min longer</span> than the week before':gd<=-5?'<span class="up">'+(-gd)+' min shorter</span> than the week before':'About the same as the week before')+'</div></span><b>'+dur(g*60000)+'</b></li>'}
  if(p.wd!==null&&p.we!==null)h+='<li><span class="grow">Weekdays vs weekends</span><b>'+p.wd.toFixed(1)+' vs '+p.we.toFixed(1)+' a day</b></li>';
- h+='</ul><p class="lbl small" style="margin:8px 0 0">A later first cigarette and longer gaps are both signs the habit is loosening. Your busiest hours (amber) are where your if-then plans matter most.</p></section>';
+ h+='</ul><p class="lbl small" style="margin:8px 0 0">A later first cigarette and longer gaps are both signs the habit is loosening. Your busiest hours (highlighted) are where your if-then plans matter most.</p></section>';
  return h;
 }
 function msLabel(m){if(m<60)return m+" minutes";if(m<1440)return (m/60)+" hours";if(m<43200)return Math.round(m/10080)+" weeks";if(m<525600)return Math.round(m/43200)+" month";return Math.round(m/525600)+" year"+(m>=1051200?"s":"")}
@@ -437,6 +448,8 @@ function planHTML(){
  h+='<section><h2>Money</h2><div class="row"><div><label for="f-pr">Price of one cigarette</label><input id="f-pr" type="number" inputmode="decimal" min="0" step="0.5" data-bind="price" value="'+S.price+'"></div><div><label for="f-cur">Currency</label><input id="f-cur" maxlength="4" data-bind="cur" value="'+esc(S.cur)+'"></div></div><div class="row"><div><label for="f-gn">Saving for</label><input id="f-gn" data-bind="goal.name" value="'+esc(S.goal.name)+'" placeholder="New headphones"></div><div><label for="f-ga">Goal amount</label><input id="f-ga" type="number" inputmode="decimal" min="0" data-bind="goal.amt" value="'+(S.goal.amt||"")+'"></div></div><label for="f-pd">Cigarettes a day before you started</label><input id="f-pd" type="number" inputmode="numeric" min="1" max="80" data-bind="perDay" value="'+S.perDay+'"></section>';
  // support
  h+='<section><h2>Boost your odds</h2><p>The research is clear: <b>medication plus support roughly doubles</b> your chance of quitting.</p><ul class="lbl" style="padding-left:20px;margin:0 0 10px"><li>A nicotine patch plus gum or lozenges together works better than either alone.</li><li>Nicotine gum or lozenges while cutting down may help the cut-down plan work.</li><li>Varenicline is a prescription option. Ask a doctor.</li></ul><p class="lbl small">Talk to a pharmacist or doctor before starting any medicine.</p>'+(INDIA?'<div class="row"><a href="tel:18001122356" style="flex:1"><button style="width:100%">Call the free quit line: 1800-11-2356</button></a></div>':'<p class="lbl small" style="margin:0">Your country likely has a free quit line. Search “quit line” plus your country.</p>')+'</section>';
+ // appearance
+ h+='<section><h2>Appearance</h2><div class="chips">'+[["dark","Dark"],["light","Light"],["auto","Match my phone"]].map(function(o){return '<button class="chip'+((S.theme||"dark")===o[0]?' on':'')+'" data-act="theme" data-v="'+o[0]+'">'+o[1]+'</button>'}).join("")+'</div></section>';
  // data
  h+='<section><h2>Your data</h2><p class="lbl small">Everything stays on this phone. Back it up before you switch phones or clear your browser.</p><div class="row"><button class="mini" data-act="export">Back up (download)</button><button class="mini" data-act="import">Restore from backup</button></div><label for="f-ds">Day resets at</label><input id="f-ds" type="time" data-bind="dayStart" value="'+hhmm(S.dayStart)+'"><div class="row" style="margin-top:12px"><button class="s danger" data-act="erase" id="erase">Erase all data</button></div></section>';
  h+='<p class="lbl small center">Widen the Gap is a self-help tool, not medical advice.</p>';
@@ -681,6 +694,7 @@ var A={
  edit:function(b){openLog({id:b.dataset.id})},
  hold:function(){S.start=addDays(S.start,3);S.quit=addDays(S.quit,3);save();render();toast("Plan held. New quit day: "+fmtDate(S.quit)+".")},
  replan:function(){ob=null;openOnboarding(true)},
+ theme:function(b){S.theme=b.dataset.v;save();applyTheme();render()},
  trig:function(b){var k=b.dataset.k,i=S.triggers.indexOf(k);if(i>=0)S.triggers.splice(i,1);else{S.triggers.push(k);if(!S.plans[k])S.plans[k]=TRIG.filter(function(x){return x.k===k})[0].p}save();render()},
  radd:function(){var v=$("#f-reason").value.trim();if(!v)return;S.reasons.push(v);save();render()},
  rdel:function(b){S.reasons.splice(+b.dataset.i,1);save();render()},
